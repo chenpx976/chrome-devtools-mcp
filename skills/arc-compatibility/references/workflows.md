@@ -17,10 +17,13 @@ checks run during skill authoring. Substitute observed versions and evidence.
 4. Run native smoke against the already enabled local Arc endpoint. Compare
    native tab identities and URLs before/after. Exercise foreground and
    background creation and cleanup only tabs created by the smoke.
-5. Verify the packed artifact when preparing a release. Point the client to
-   the newly built local entry, or after publication install and verify the
-   exact scoped release in a clean directory. Restart its MCP server,
-   inspect advertised tools, and exercise native creation through that client.
+5. Verify the packed artifact when preparing a release. If publication is
+   authorized, select a new version, check npm identity/scope, and publish
+   manually from the verified checkout. Complete browser 2FA when requested;
+   do not require OIDC setup or enable automatic publishing. Wait for the exact
+   registry version, then install and verify it in a clean directory. Otherwise
+   use the newly built local entry. Restart the client's MCP server, inspect
+   advertised tools, and exercise native creation through that client.
 
 **Expected handoff:** exact old/new revisions, scoped package/version, actual
 local or installed executable path, publication status, observed check results,

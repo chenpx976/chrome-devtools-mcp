@@ -3,8 +3,8 @@ name: arc-compatibility
 description: >-
   Maintains the macOS Arc fork @chenpx976/chrome-devtools-mcp.
   Use when asked to adapt Chrome DevTools MCP to Arc, reapply the Arc patch
-  after an upstream update, preserve scoped npm releases, or configure and
-  verify a local build or installed Arc package. Preserves upstream tools,
+  after an upstream update, manually publish scoped npm releases, or configure
+  and verify a local build or installed Arc package. Preserves upstream tools,
   native new-tab behavior, package identity, and rollback.
   Does not apply to ordinary page debugging or unmodified Chrome setup.
 compatibility: >-
@@ -127,15 +127,21 @@ explicit formatting step required by the repository checklist. `test` builds
 and runs the full suite. Keep generated files with the patch.
 
 For packaging changes and releases, run `npm run build:release` and
-`npm run verify-npm-package` against the candidate checkout. After authorized
-publication, query the scoped registry version/integrity and install the exact
-version into a clean temporary directory. Inspect its package name/version,
-both bins, built files, and bundled skills. Run both installed binaries'
-`--help`, then exercise the installed MCP server through the client with Arc.
-Record its actual installed path and tool inventory; a source-build smoke
-alone does not verify the distributed artifact. See `docs/arc.md` in the
-checkout for initial npm login/public publish, subsequent GitHub OIDC setup,
-and the release-tag workflow dispatch requirement.
+`npm run verify-npm-package` against the candidate checkout. Use a new package
+version and publish manually from the verified local checkout after npm login
+and scope checks. Follow `docs/arc.md` for the interactive `npm publish` command
+and browser 2FA. Reuse publication authorization already given by the user;
+pause only when their security-key or other identity confirmation is needed.
+Do not require Trusted Publisher setup or enable automatic publishing while
+syncing upstream. Release PRs and tags must not automatically publish to npm.
+
+After publication, wait for the exact version to become available in the
+registry, then query its integrity and install it into a clean temporary
+directory. Inspect its package name/version, both bins, built files, and
+bundled skills. Run both installed binaries' `--help`, then exercise the
+installed MCP server through the client with Arc. Record its actual installed
+path and tool inventory; a source-build smoke alone does not verify the
+distributed artifact. Retain the previous published version for rollback.
 
 Use the opt-in native smoke only against the user's intended Arc instance.
 Verify new tab identity, preservation of pre-existing tabs/URLs, background

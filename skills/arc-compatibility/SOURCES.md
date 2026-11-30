@@ -107,6 +107,17 @@ branches are historical retrieval locations, not pinned future guarantees.
     and `npm whoami` returned `ENEEDAUTH`; npm identity/scope ownership,
     publication, OIDC registration, and registry artifact behavior are not
     verified. Never treat local build evidence as a published result.
+11. **Manual publishing policy, 2026-11-30:** explicit maintainer instruction
+    and commit `54a831c53c5681da576e72d1372e14d097c64a7e`. Trust tier:
+    canonical for release policy. Contribution: local interactive npm publish;
+    no release-please dispatch or tag-push publication trigger. This supersedes
+    source 10's proposed subsequent OIDC setup. Trusted Publisher registration
+    was not completed and is not required for local manual publication.
+12. **Published artifact verification, 2026-11-25:** scoped version `1.13.0`
+    was published manually. Registry integrity matched the validated tarball;
+    clean npm installation, both binary help surfaces, and installed-package
+    Arc smoke passed. Trust tier: observed runtime evidence. Usage constraint:
+    verify every later release independently; this does not establish OIDC.
 
 ## Decisions
 
@@ -151,9 +162,9 @@ branches are historical retrieval locations, not pinned future guarantees.
 - **Platform/version evidence — partial:** dictionary and current source
   inspected; native acceptance and feature-specific CDP results require live
   execution against recorded versions. Follow the validation phase.
-- **Published artifact — unverified:** npm authentication and scope access are
-  unresolved. Follow `docs/arc.md` to verify login, bootstrap the public scoped
-  release when authorized, configure OIDC, and test a clean installed artifact.
+- **Published artifact — verified for `1.13.0` only:** source 12 records the
+  observed checks. Follow `docs/arc.md` for each new manual release and repeat
+  registry and clean-install verification. OIDC remains unconfigured.
 
 Expansion passes covered core behavior (sources 1/4), failures (3/5), negative
 examples (3), repairs (1/4/5), and platform/version variance (1/4). Retrieval
@@ -175,6 +186,7 @@ Should-trigger prompts:
 - "Configure my locally modified Arc MCP and verify it."
 - "Verify an installed @chenpx976/chrome-devtools-mcp release with Arc."
 - "Merge upstream updates while preserving our scoped npm package."
+- "Sync upstream and manually publish the next Arc npm release."
 
 Should-not-trigger prompts:
 
@@ -209,6 +221,16 @@ publication/authentication boundaries, artifact verification, publisher
 identity preservation, and package-version rollback. Retained the canonical
 skill directory, README registration, existing examples, and upstream source
 citations; no new skill registration or additional documentation files.
+
+2026-11-30: aligned the skill, compatibility contract, and example workflow
+with manual publishing. Removed OIDC as a required release step, preserved
+interactive authentication and installed-artifact checks, and prohibited
+restoring automatic npm triggers during upstream merges. Qualitative review:
+the manual-release prompt now follows the requested path; ordinary page
+debugging remains excluded. No quantitative trigger benchmark was run.
+Retained the existing skill registration and directory.
+Strict-depth validation passed as `workflow-process`, with no errors or
+warnings.
 
 For each real update, record the exact upstream and patched revisions, changed
 source contracts, actual verification evidence, and newly discovered gaps.

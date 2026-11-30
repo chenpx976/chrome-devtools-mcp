@@ -15,10 +15,12 @@
 - Verify a clean installation of the exact scoped release, including both
   binaries and the actual client's Arc behavior. Registry metadata and a
   passing local smoke alone do not prove the installed artifact works.
-- Bootstrap publication only after npm login and scope permission checks.
-  Subsequent npm trusted publishing uses GitHub owner `chenpx976`, repository
-  `chrome-devtools-mcp`, workflow `publish-to-npm-on-tag.yml`. Retain OIDC
-  permissions and release-tag dispatch behavior documented in `docs/arc.md`.
+- Publish manually from the verified local checkout after npm login and scope
+  checks, using a new version and interactive browser 2FA when required.
+  Preserve this policy across upstream merges: neither release-please nor tag
+  pushes may automatically publish to npm. Follow `docs/arc.md` for commands.
+- Trusted Publisher setup is optional and is not a prerequisite for local
+  manual publication. Do not enable or configure it unless explicitly asked.
 
 ## Configuration and connection
 
