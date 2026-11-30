@@ -7,7 +7,7 @@ It preserves the upstream Chrome DevTools tools and adds opt-in macOS Arc suppor
 The npm distribution is `@chenpx976/chrome-devtools-mcp`; executable names remain
 `chrome-devtools-mcp` and `chrome-devtools`.
 
-**Publication status: `1.13.0` published and verified on 2026-11-25.**
+Published releases are available as `@chenpx976/chrome-devtools-mcp` on npm.
 The scoped installation commands below are ready to use. For development, use
 the [local build setup](./docs/arc.md#build-and-configure-the-local-server).
 See [publishing and verification](./docs/arc.md#publish-and-verify-the-scoped-package)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.13.1 (2026-11-30)
+
+- Update the bundled Arc maintenance skill to use manual npm publishing.
+- Document Arc CLI startup, common commands, and release verification.
+- Keep npm publication manual and update plugin pins to this patch release.
+
 ## [1.13.0](https://github.com/ChromeDevTools/chrome-devtools-mcp/compare/chrome-devtools-mcp-v1.12.0...chrome-devtools-mcp-v1.13.0) (2026-11-11)
 
 

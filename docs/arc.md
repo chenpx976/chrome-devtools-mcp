@@ -109,7 +109,7 @@ client starts the intended build or the verified scoped package below.
 
 ## Use the published scoped package
 
-**Status: `1.13.0` published and verified on 2026-11-25.** The public registry
+**Status: `1.13.1` published and verified on 2026-11-30.** The public registry
 artifact matches the validated release tarball. Installation from npm into a
 clean temporary directory passed both executable help checks and the Arc
 smoke: native tab creation, snapshot, script, console, network, screenshot,
@@ -124,7 +124,7 @@ Configure your MCP client with a pinned version:
       "command": "npx",
       "args": [
         "-y",
-        "@chenpx976/chrome-devtools-mcp@1.13.0",
+        "@chenpx976/chrome-devtools-mcp@1.13.1",
         "--arc",
         "--browser-url=http://127.0.0.1:9222"
       ]
