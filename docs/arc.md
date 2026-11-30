@@ -149,9 +149,11 @@ including daemon startup, page snapshots, screenshots, and JSON output.
 
 ## Publish and verify the scoped package
 
-Publication is a maintainer action. Update the release status only after
-verifying the registry and installed artifact. npm may accept a publish while
-the version is still processing; wait until that exact version is available.
+Publish manually from a verified local release checkout. Release-please may
+prepare version PRs and release tags, but neither merging a release PR nor
+pushing a tag automatically publishes to npm. Update the release status only
+after verifying the registry and installed artifact. npm may accept a publish
+while the version is still processing; wait until it is available.
 
 1. Run `npm login --registry=https://registry.npmjs.org`, then `npm whoami`
    against that registry. Confirm the authenticated npm account owns the
@@ -160,40 +162,25 @@ the version is still processing; wait until that exact version is available.
    ownership. Resolve authentication/scope failures before publishing; never
    fall back to the official unscoped package. Enable account 2FA and complete
    the browser authorization when publishing interactively.
-2. From the intended `arc-support` release checkout, retain version `1.13.0`
-   for the first release. Complete generation, formatting, tests, Arc smoke,
-   and release build; run `npm run verify-npm-package` on the packed artifact.
+2. Select the intended release revision on `arc-support` with a new package
+   version, using the release-please version PR when available. Do not reuse
+   the published `1.13.0`. Complete generation, formatting, tests, Arc smoke,
+   and the release build; run `npm run verify-npm-package`.
    Confirm the package name, public access, repository, both executable
-   entries, built files, and bundled Arc skill before the first publish.
-3. Bootstrap the package with an authorized authenticated
-   `npm publish --access public --registry=https://registry.npmjs.org` from
-   that verified checkout. Complete npm's authentication/2FA requirements.
+   entries, built files, and bundled Arc skill before publishing.
+3. Run `npm publish --access public --registry=https://registry.npmjs.org`
+   from that verified checkout in an interactive terminal. Complete npm's
+   browser authentication/2FA requirements.
    Publish only `@chenpx976/chrome-devtools-mcp`; no alias package is released.
-4. Once the package exists, configure its npm **Trusted Publisher** as GitHub
-   Actions: organization/user `chenpx976`, repository `chrome-devtools-mcp`,
-   workflow filename `publish-to-npm-on-tag.yml`. Enable **Allow npm publish**
-   and leave the environment unset. The workflow grants `id-token: write`
-   and uses an OIDC-capable npm version; no npm token secret is needed.
-   A new trusted publisher must complete a successful publish within two
-   days, or npm expires the configuration.
-5. Release automation tracks the default branch, `arc-support`. Allow GitHub
-   Actions to create pull requests in the repository's Actions settings.
-   Review and merge the release-please version PR to create the release tag.
-   The release workflow dispatches `publish-to-npm-on-tag.yml` at that tag
-   using `GITHUB_TOKEN`; no `RELEASE_PLEASE_TOKEN` is required. This explicit
-   dispatch is needed because tag pushes made by `GITHUB_TOKEN` do not
-   trigger another workflow. Publishing runs only for
-   `chrome-devtools-mcp-v*` tags. To retry a failed release, manually dispatch
-   the publishing workflow with that release tag selected.
-   Never republish the bootstrapped `1.13.0`; publish a new version for the
-   next release. GitHub OIDC setup alone does not prove a publish succeeded.
-6. Query the published artifact, then install that exact version into a clean
+4. Query the published artifact, then install that exact version into a clean
    temporary directory without using the source checkout. Replace
-   `<temporary-directory>` with that directory's actual path before running:
+   `<release-version>` and `<temporary-directory>` with the actual values:
 
    ```sh
-   npm view @chenpx976/chrome-devtools-mcp@1.13.0 name version bin dist.integrity repository --json
-   npm install --prefix <temporary-directory> @chenpx976/chrome-devtools-mcp@1.13.0
+   npm view @chenpx976/chrome-devtools-mcp@<release-version> \
+     name version bin dist.integrity repository --json
+   npm install --prefix <temporary-directory> \
+     @chenpx976/chrome-devtools-mcp@<release-version>
    ```
 
    Inspect the installed package's `package.json` for the scoped name and
@@ -204,6 +191,11 @@ the version is still processing; wait until that exact version is available.
    new-tab identity, background selection, and preservation of existing tabs.
    Record the registry integrity, installed path, versions, and observed
    results. A local source-build smoke is not installed-package verification.
+
+The optional GitHub workflow `publish-to-npm-on-tag.yml` has only a manual
+`workflow_dispatch` trigger and accepts release tags. Its OIDC publishing
+requires a separately configured npm Trusted Publisher; that setup has not
+been completed or verified. Local manual publishing does not require it.
 
 ## Behavior and limitations
 

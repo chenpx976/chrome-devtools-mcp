@@ -1,9 +1,6 @@
-name: publish-on-tag
+name: publish-manually
 
 on:
-  push:
-    tags:
-      - 'chrome-devtools-mcp-v*'
   workflow_dispatch:
 
 permissions:
